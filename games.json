@@ -120,6 +120,14 @@
       "blurb": "Play the villain for once. Dig Varkhul's mines with goblins, orcs and imps, haul ore with trolls, and hire managers with clipboards.",
       "icon": "flame",
       "hue": 350
+    },
+    {
+      "id": "lanterns-of-caelvanor",
+      "name": "Lanterns of Caelvanor",
+      "url": "https://claude.ai/artifact/XQfg4b7mMmxrJrYcxYQBHT",
+      "blurb": "Ride Bramble the mossy stag as Wren, build stump homes for the mossfolk, and keep the hearth lit through twelve nights of the Gloam.",
+      "icon": "flame",
+      "hue": 225
     }
   ]
 }
