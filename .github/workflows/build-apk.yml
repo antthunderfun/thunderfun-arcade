@@ -1,4 +1,5 @@
-# Builds the Thunderfun Arcade app (signed with the KEYSTORE_PASSWORD secret) and publishes it on the Releases page.
+# Builds the Thunderfun Arcade app and publishes it on the Releases page.
+# The signing key lives only in GitHub secrets: KEYSTORE_B64 (the key file, base64) and KEYSTORE_PASSWORD (its password).
 # Runs when the app's code changes (not when only games.json changes), or on demand from the Actions tab.
 name: Build APK
 
@@ -27,14 +28,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Check the signing password secret is set
+      - name: Check the signing secrets are set
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
         run: |
-          if [ -z "$KEYSTORE_PASSWORD" ]; then
-            echo "::error::Add the KEYSTORE_PASSWORD secret (Settings > Secrets and variables > Actions) and run this again."
+          if [ -z "$KEYSTORE_PASSWORD" ] || [ -z "$KEYSTORE_B64" ]; then
+            echo "::error::Add the KEYSTORE_PASSWORD and KEYSTORE_B64 secrets (Settings > Secrets and variables > Actions) and run this again."
             exit 1
           fi
+
+      - name: Unpack the signing key (only for this build)
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+        run: printf '%s' "$KEYSTORE_B64" | tr -d ' \r\n' | base64 -d > app/release.p12
 
       - uses: actions/setup-java@v4
         with:
@@ -49,6 +56,10 @@ jobs:
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
         run: gradle --no-daemon :app:assembleRelease
+
+      - name: Remove the signing key from the build machine
+        if: always()
+        run: rm -f app/release.p12
 
       - name: Name the APK
         id: apk

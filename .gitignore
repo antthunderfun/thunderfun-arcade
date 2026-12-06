@@ -6,4 +6,4 @@ local.properties
 .idea/
 *.apk
 *.jks
-!app/release.p12
+*.p12

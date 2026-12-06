@@ -2,7 +2,8 @@ plugins {
     id 'com.android.application'
 }
 
-// The signing key (release.p12) is locked with a long password that only exists as a hidden GitHub secret.
+// The signing key (release.p12) is never in the repo: the build unpacks it from the KEYSTORE_B64 GitHub secret,
+// and its password comes from the KEYSTORE_PASSWORD secret.
 def keystorePassword = System.getenv('KEYSTORE_PASSWORD')
 
 android {
@@ -14,8 +15,8 @@ android {
         minSdk 26
         targetSdk 34
         // Bump both of these (and "appVersion" in games.json) when the app itself changes.
-        versionCode 1
-        versionName '1.0'
+        versionCode 2
+        versionName '1.1'
     }
 
     signingConfigs {

@@ -33,5 +33,6 @@ When a new version is out, the app shows a "New app version" banner that links s
 - `app/` is a tiny Android app: a bundled page (`app/src/main/assets/hub.html`) inside a locked-down WebView.
   Its only permission is internet access, used to read `games.json`.
 - Pushing changes to `app/` runs the **Build APK** workflow, which builds a signed APK and publishes a Release.
-- The signing key `app/release.p12` is encrypted; its password is stored only as the `KEYSTORE_PASSWORD` repo secret.
+- The signing key is not in the repo. It is stored only as GitHub secrets: `KEYSTORE_B64` (the key file, base64) and
+  `KEYSTORE_PASSWORD` (its password), with a backup copy of both in the owner's password manager.
 - To release an app update, bump `versionCode` and `versionName` in `app/build.gradle` and `appVersion` in `games.json`.
