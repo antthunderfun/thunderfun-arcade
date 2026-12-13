@@ -128,6 +128,14 @@
       "blurb": "Ride Bramble the mossy stag as Wren, build stump homes for the mossfolk, and keep the hearth lit through twelve nights of the Gloam.",
       "icon": "flame",
       "hue": 225
+    },
+    {
+      "id": "last-light",
+      "name": "Last Light",
+      "url": "https://claude.ai/artifact/NbYHCEnC9oAQmre4yNJLzL",
+      "blurb": "You are the ship's mind, waking up with no memory. Restore power, thaw the colonists and find out why there are 401 heat signatures on a ship built for 400.",
+      "icon": "bolt",
+      "hue": 200
     }
   ]
 }
