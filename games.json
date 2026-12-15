@@ -144,6 +144,14 @@
       "blurb": "Alone by a fire in the snow, you gather a found family of outcast werewolves, build a home together, and stand against the Greyfang under the full moon.",
       "icon": "flame",
       "hue": 35
+    },
+    {
+      "id": "the-long-hunt",
+      "name": "The Long Hunt",
+      "url": "https://claude.ai/artifact/UtJZg94JQ2gFZUsx68FAek",
+      "blurb": "Dens of Caelvanor II. Lead hunting parties out from the camp along branching trails, fight in quick tap-to-cast battles, and bring food home before the Deepwinter.",
+      "icon": "sword",
+      "hue": 215
     }
   ]
 }
