@@ -136,6 +136,14 @@
       "blurb": "You are the ship's mind, waking up with no memory. Restore power, thaw the colonists and find out why there are 401 heat signatures on a ship built for 400.",
       "icon": "bolt",
       "hue": 200
+    },
+    {
+      "id": "dens-of-caelvanor",
+      "name": "Dens of Caelvanor",
+      "url": "https://claude.ai/artifact/KoDj7SXtUASjApNtvxdBeY",
+      "blurb": "Alone by a fire in the snow, you gather a found family of outcast werewolves, build a home together, and stand against the Greyfang under the full moon.",
+      "icon": "flame",
+      "hue": 35
     }
   ]
 }
