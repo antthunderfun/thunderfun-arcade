@@ -152,6 +152,14 @@
       "blurb": "Dens of Caelvanor II. Lead hunting parties out from the camp along branching trails, fight in quick tap-to-cast battles, and bring food home before the Deepwinter.",
       "icon": "sword",
       "hue": 215
+    },
+    {
+      "id": "tower-of-stars",
+      "name": "Tower of Stars",
+      "url": "https://claude.ai/artifact/Ev4J6RgzE7qTtoStKBgvAm",
+      "blurb": "Long ago, the Grey Pilgrim raises his tower with mana, wisps and a very judgemental owl named Aristotle. Something in the sky is listening.",
+      "icon": "star",
+      "hue": 250
     }
   ]
 }
