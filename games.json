@@ -160,6 +160,14 @@
       "blurb": "Long ago, the Grey Pilgrim raises his tower with mana, wisps and a very judgemental owl named Aristotle. Something in the sky is listening.",
       "icon": "star",
       "hue": 250
+    },
+    {
+      "id": "wards-of-caelvanor",
+      "name": "Wards of Caelvanor",
+      "url": "https://claude.ai/artifact/LC1t7r7Y7qoB8p8ZzeJn51",
+      "blurb": "The old barrow has woken. Raise Wren's wards along the road in 3D and keep skeletons, ghosts and vampire lords from the hearth.",
+      "icon": "castle",
+      "hue": 265
     }
   ]
 }
