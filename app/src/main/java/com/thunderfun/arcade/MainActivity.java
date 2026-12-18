@@ -70,7 +70,7 @@ public class MainActivity extends Activity {
         s.setGeolocationEnabled(false);
         s.setSupportMultipleWindows(false);
         s.setJavaScriptCanOpenWindowsAutomatically(false);
-        s.setMediaPlaybackRequiresUserGesture(true);
+        s.setMediaPlaybackRequiresUserGesture(false);  // lets the intro's boom play on open; the page is bundled and never loads outside sites
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) s.setForceDark(WebSettings.FORCE_DARK_OFF);
 
         web.setWebViewClient(new WebViewClient() {

@@ -19,7 +19,9 @@ with no reinstall needed.
 }
 ```
 
-- `icon`: one of `target`, `sprout`, `flame`, `castle`, `bolt`, `sword`, `star`, `gamepad`, or leave it out to show the game's initials.
+- `icon`: one of `bow`, `mushroom`, `sunrise`, `beacon`, `helm`, `rune`, `snowflake`, `wheat`, `cauldron`, `house`, `sword`,
+  `witchhat`, `moon`, `egg`, `pickaxe`, `lantern`, `rocket`, `paw`, `antlers`, `owl`, `shield`, `target`, `sprout`, `flame`,
+  `castle`, `bolt`, `star`, `gamepad`, or leave it out to show the game's initials. New icons need an app update (they're drawn in `hub.html`).
 - `hue`: the tile colour, 0 to 360 (28 orange, 48 gold, 145 green, 215 blue, 285 purple, 350 red).
 - Only `https://claude.ai/` game links are accepted. Anything else is ignored by the app.
 

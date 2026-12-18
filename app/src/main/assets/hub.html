@@ -83,6 +83,92 @@ h1 span { color: var(--bolt); }
 .empty b { display: block; color: var(--fg); font-size: 17px; margin-bottom: 4px; }
 .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--surface); border: 1px solid var(--line); padding: 10px 16px; border-radius: 12px; font-weight: 700; font-size: 14px; z-index: 30; max-width: calc(100% - 32px); text-align: center; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* ======================= THUNDERFUN SPLASH ======================= */
+.tf-splash {
+  position: fixed; inset: 0; z-index: 9999; overflow: hidden; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(120% 80% at 50% 42%, #2b1f4a 0%, #120f1c 62%);
+  transition: opacity .45s ease;
+}
+.tf-splash.out { opacity: 0; pointer-events: none; }
+.tf-splash canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.tf-stage { position: relative; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.tf-splash.shake .tf-stage { animation: tf-shake .4s linear; }
+
+/* the purple glass app tile */
+.tf-tile {
+  position: relative; width: 132px; height: 132px; border-radius: 32px; overflow: hidden;
+  background: linear-gradient(150deg, rgba(190, 146, 255, .6), rgba(112, 56, 218, .6) 55%, rgba(62, 22, 148, .75));
+  border: 1px solid rgba(255, 255, 255, .3);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .5),
+    inset 0 -12px 26px rgba(30, 8, 80, .45),
+    0 18px 40px rgba(16, 4, 44, .65),
+    0 0 64px rgba(150, 90, 255, .38);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  transform-origin: 50% 100%;            /* squash from the bottom, like it hit the floor */
+  transform: translateY(-120vh);
+}
+/* glassy top reflection */
+.tf-tile::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .34), rgba(255, 255, 255, 0) 50%);
+}
+.tf-bolt {
+  position: absolute; inset: 0; margin: auto; width: 78px; height: 78px;
+  filter: drop-shadow(0 4px 0 rgba(42, 33, 0, .5)) drop-shadow(0 0 14px rgba(255, 210, 63, .55));
+}
+/* light streak that sweeps across the glass */
+.tf-shine {
+  position: absolute; top: -20%; left: -70%; width: 45%; height: 140%; opacity: 0; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .6), transparent);
+  transform: skewX(-20deg);
+}
+/* shockwave ring on impact */
+.tf-ring {
+  position: absolute; left: 50%; top: 66px; width: 132px; height: 132px; margin: -66px 0 0 -66px;
+  border-radius: 40px; border: 3px solid rgba(214, 190, 255, .8); opacity: 0; pointer-events: none;
+}
+.tf-word { display: flex; font-weight: 800; font-size: 27px; letter-spacing: .01em; white-space: pre; }
+.tf-word span { display: inline-block; opacity: 0; transform: translateY(16px) scale(.5); }
+.tf-word .tf-b { color: #cdb4ff; }
+
+.tf-splash.go .tf-tile  { animation: tf-drop 1.05s linear forwards; }
+.tf-splash.go .tf-shine { animation: tf-shine .7s ease-out 1.05s forwards; }
+.tf-splash.hit .tf-ring { animation: tf-ring .6s ease-out forwards; }
+.tf-splash.go .tf-word span { animation: tf-pop .45s cubic-bezier(.3, 1.7, .5, 1) forwards; }
+
+/* falls in, slams (squash), bounces twice, settles */
+@keyframes tf-drop {
+  0%   { transform: translateY(-120vh) scale(.92, 1.1); animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
+  42%  { transform: translateY(0) scale(1.24, .74);     animation-timing-function: cubic-bezier(.2, .6, .35, 1); }
+  56%  { transform: translateY(-36px) scale(.94, 1.08); animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
+  68%  { transform: translateY(0) scale(1.09, .91);     animation-timing-function: ease-out; }
+  78%  { transform: translateY(-10px) scale(.98, 1.02); animation-timing-function: ease-in; }
+  87%  { transform: translateY(0) scale(1.03, .97); }
+  100% { transform: translateY(0) scale(1); }
+}
+@keyframes tf-shake {
+  0%, 100% { transform: translate(0, 0); }
+  12% { transform: translate(-7px, 5px); }  28% { transform: translate(6px, -4px); }
+  44% { transform: translate(-4px, 3px); }  60% { transform: translate(3px, -2px); }
+  78% { transform: translate(-1px, 1px); }
+}
+@keyframes tf-ring  { from { opacity: .85; transform: scale(.8); } to { opacity: 0; transform: scale(2.4); } }
+@keyframes tf-shine { 0% { opacity: 1; left: -70%; } 100% { opacity: 1; left: 130%; } }
+@keyframes tf-pop   { to { opacity: 1; transform: none; } }
+@keyframes tf-fade  { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+
+/* calm version: for "reduce motion" phones. No falling, bouncing or shaking, just a gentle fade */
+.tf-splash.calm .tf-tile { transform: none; opacity: 0; }
+.tf-splash.calm.go .tf-tile { animation: tf-fade .6s ease-out forwards; }
+.tf-splash.calm.go .tf-word span { animation: tf-fade .6s ease-out forwards; transform: none; }
+.tf-splash.calm.go .tf-shine { animation-delay: .5s; }
+/* the hub switches every animation off for "reduce motion": show the logo still instead of a blank screen */
+@media (prefers-reduced-motion: reduce) {
+  .tf-splash .tf-tile, .tf-splash .tf-word span { transform: none !important; opacity: 1 !important; }
+  .tf-splash .tf-shine, .tf-splash .tf-ring { display: none; }
+}
 </style>
 </head>
 <body>
@@ -127,11 +213,32 @@ const P = {
   sword: '<path fill="currentColor" d="M19.8 2.2 21.8 4.2 10.9 15.1 8.9 13.1z"/><path fill="currentColor" d="M5.4 12.6 11.4 18.6 9.9 20.1 3.9 14.1z"/><path fill="currentColor" d="M6.4 16.6 7.4 17.6 4 21 3 20z"/>',
   star: '<path fill="currentColor" d="m12 2 2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9l-6.1 3.5 1.5-6.8L2.2 9l6.9-.7z"/>',
   gamepad: '<path fill="currentColor" d="M7 7h10a5 5 0 0 1 4.9 6l-.8 4a2.6 2.6 0 0 1-4.4 1.3L14.5 16h-5l-2.2 2.3A2.6 2.6 0 0 1 2.9 17l-.8-4A5 5 0 0 1 7 7z"/><path fill="hsl(0 0% 0% / .35)" d="M7 10h1.6v1.6h1.6v1.6H8.6v1.6H7v-1.6H5.4v-1.6H7zM16.2 10.4a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2zM18.4 12.6a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2z"/>',
+  // one drawing per game (added in app 1.2)
+  bow: '<path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M6.5 2.8c7.2 2 10.4 6 10.4 9.2s-3.2 7.2-10.4 9.2"/><path fill="none" stroke="currentColor" stroke-width="1.3" d="M6.5 2.8v18.4"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M3.6 12h15.4"/><path fill="currentColor" d="M22.4 12 18 9.3v5.4z"/><path fill="currentColor" d="M2 9.6 4.8 12 2 14.4z"/>',
+  mushroom: '<path fill="currentColor" d="M2.5 12.6C2.5 7.1 7 3 12 3s9.5 4.1 9.5 9.6c0 .8-.6 1.3-1.4 1.3H3.9c-.8 0-1.4-.5-1.4-1.3z"/><path fill="currentColor" d="M9 14.6h6l.8 5.1a1.8 1.8 0 0 1-1.8 2.1h-4a1.8 1.8 0 0 1-1.8-2.1z"/><circle cx="8" cy="8.2" r="1.7" fill="hsl(0 0% 0% / .38)"/><circle cx="14.6" cy="6.4" r="1.3" fill="hsl(0 0% 0% / .38)"/><circle cx="16.8" cy="10.6" r="1.1" fill="hsl(0 0% 0% / .38)"/>',
+  sunrise: '<path fill="currentColor" d="M5 17.2a7 7 0 0 1 14 0z"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M12 3.6v3M4.4 7.3l2.1 2.1M19.6 7.3l-2.1 2.1M1.8 13.6h2.6M19.6 13.6h2.6"/><rect x="1.5" y="18.6" width="21" height="2.4" rx="1.2" fill="currentColor"/>',
+  beacon: '<path fill="currentColor" d="M12 1.5c.9 2.6 4.3 3.9 4.3 7.3a4.3 4.3 0 0 1-8.6 0c0-1.9 1-3.1 2-4 .2 1.4.8 2.2 1.6 2.5-.4-1.8-.3-3.8.7-5.8z"/><path fill="currentColor" d="M4.6 11.6h14.8l-1.7 3.7a2 2 0 0 1-1.8 1.2H8.1a2 2 0 0 1-1.8-1.2z"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M9.4 16.5 7.6 22M14.6 16.5l1.8 5.5M12 16.5V22"/>',
+  helm: '<path fill="currentColor" d="M12 2.4c5 0 8 3.6 8 8.6v8.2c0 1.3-1 2.3-2.3 2.3H6.3C5 21.5 4 20.5 4 19.2V11c0-5 3-8.6 8-8.6z"/><rect x="5.6" y="10" width="12.8" height="2.3" rx="1.15" fill="hsl(0 0% 0% / .38)"/><rect x="10.9" y="12.3" width="2.2" height="6.6" rx="1.1" fill="hsl(0 0% 0% / .38)"/>',
+  rune: '<path fill="currentColor" d="M7 3.4c2-1.3 8-1.3 10 0 2.2 1.5 3 6 3 10.1 0 4.5-1.5 7.5-3 8H7c-1.5-.5-3-3.5-3-8 0-4.1.8-8.6 3-10.1z"/><path fill="none" stroke="hsl(0 0% 0% / .38)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="M10 6.8v11.4M10 8.4l4.6 2.6M10 12.6l4.6 2.6"/>',
+  snowflake: '<g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7"/><path d="M9.5 3.8 12 6l2.5-2.2M9.5 20.2 12 18l2.5 2.2M4.2 10.2l3.2-1-.7-3.3M19.8 10.2l-3.2-1 .7-3.3M4.2 13.8l3.2 1-.7 3.3M19.8 13.8l-3.2 1 .7 3.3"/></g>',
+  wheat: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 22V6.5"/><g fill="currentColor"><ellipse cx="12" cy="3.9" rx="1.6" ry="2.7"/><ellipse cx="9.2" cy="8.4" rx="1.6" ry="2.9" transform="rotate(-38 9.2 8.4)"/><ellipse cx="14.8" cy="8.4" rx="1.6" ry="2.9" transform="rotate(38 14.8 8.4)"/><ellipse cx="9.2" cy="12.9" rx="1.6" ry="2.9" transform="rotate(-38 9.2 12.9)"/><ellipse cx="14.8" cy="12.9" rx="1.6" ry="2.9" transform="rotate(38 14.8 12.9)"/><ellipse cx="9.2" cy="17.4" rx="1.6" ry="2.9" transform="rotate(-38 9.2 17.4)"/><ellipse cx="14.8" cy="17.4" rx="1.6" ry="2.9" transform="rotate(38 14.8 17.4)"/></g>',
+  cauldron: '<path fill="currentColor" d="M2.6 9.4h18.8v1.8h-1.2c.6 1 .9 2.2.9 3.4 0 3.8-3.6 6.5-9.1 6.5s-9.1-2.7-9.1-6.5c0-1.2.3-2.4.9-3.4H2.6z"/><path fill="currentColor" d="M6.2 19.4 5 22h2.5l.9-1.9zM17.8 19.4 19 22h-2.5l-.9-1.9z"/><circle cx="9" cy="6.4" r="1.7" fill="currentColor"/><circle cx="13.6" cy="4.2" r="1.3" fill="currentColor"/><circle cx="15.6" cy="7.2" r="1" fill="currentColor"/>',
+  house: '<path fill="currentColor" d="M12 2.8 1.8 11.6h3V21h5.1v-5.4h4.2V21h5.1v-9.4h3z"/><path fill="currentColor" d="M15.6 3.4h2.8v5.4l-2.8-2.4z"/><rect x="10.2" y="9.4" width="3.6" height="3.2" rx=".6" fill="hsl(0 0% 0% / .38)"/>',
+  witchhat: '<path fill="currentColor" d="M14.2 1.8c-2.4 1-4 3.2-4.9 6.3L6.6 16.6h10.8L15 8.8c-.6-2.5-1-4.4-.8-7z"/><ellipse cx="12" cy="18.2" rx="10.2" ry="2.7" fill="currentColor"/><path fill="hsl(0 0% 0% / .38)" d="M7.8 12.9h8.4l.9 3.1H6.9z"/>',
+  moon: '<path fill="currentColor" d="M14.2 2.4A9.6 9.6 0 1 0 21.6 17a7.8 7.8 0 0 1-7.4-14.6z"/><path fill="currentColor" d="M18.2 5.6c.7-1.3 2.9-1.2 2.9.7 0 1.6-2.9 3.4-2.9 3.4s-2.9-1.8-2.9-3.4c0-1.9 2.2-2 2.9-.7z"/>',
+  egg: '<path fill="currentColor" d="M12 1.8c3.9 0 7.2 6.1 7.2 11.4a7.2 7.2 0 0 1-14.4 0C4.8 7.9 8.1 1.8 12 1.8z"/><path fill="none" stroke="hsl(0 0% 0% / .38)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="M5.3 12.6l2.6 1.7 2.2-2.1 2.4 2.3 2.3-2.1 2.6 1.7"/><circle cx="10" cy="7" r="1.3" fill="hsl(0 0% 0% / .38)"/><circle cx="14.2" cy="8.4" r="1" fill="hsl(0 0% 0% / .38)"/><circle cx="12.6" cy="18" r="1.2" fill="hsl(0 0% 0% / .38)"/>',
+  pickaxe: '<path fill="none" stroke="currentColor" stroke-width="2.9" stroke-linecap="round" d="M6.4 4.6C12 3 18.6 6.6 20 13.4"/><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M3.8 21 14.6 8.6"/>',
+  lantern: '<path fill="none" stroke="currentColor" stroke-width="1.9" d="M9.4 5.2a2.6 2.6 0 0 1 5.2 0"/><path fill="currentColor" d="M7.2 5.2h9.6l-1.3 2.4H8.5z"/><rect x="6.8" y="7.4" width="10.4" height="11.2" rx="2" fill="currentColor"/><rect x="8.8" y="9.4" width="6.4" height="7.2" rx="1.2" fill="hsl(0 0% 0% / .38)"/><path fill="currentColor" d="M12 10.4c.7 1.2 1.9 1.9 1.9 3.3a1.9 1.9 0 0 1-3.8 0c0-1.3.9-1.9 1.9-3.3z"/><rect x="6.2" y="18.6" width="11.6" height="2.6" rx="1" fill="currentColor"/>',
+  rocket: '<path fill="currentColor" d="M12 1.4c3 2.2 4.6 5.7 4.6 9.6v5.2H7.4V11c0-3.9 1.6-7.4 4.6-9.6z"/><circle cx="12" cy="8.8" r="2.1" fill="hsl(0 0% 0% / .38)"/><path fill="currentColor" d="M7.4 11.2 3.8 15.3V19l3.6-2zM16.6 11.2l3.6 4.1V19l-3.6-2z"/><path fill="currentColor" opacity=".7" d="M9.4 17.2h5.2l-1 3.4L12 23l-1.6-2.4z"/>',
+  paw: '<path fill="currentColor" d="M12 11.8c2.9 0 6.2 3.7 6.2 6.4 0 2-1.6 2.9-3.1 2.9-1.2 0-2-.6-3.1-.6s-1.9.6-3.1.6c-1.5 0-3.1-.9-3.1-2.9 0-2.7 3.3-6.4 6.2-6.4z"/><ellipse cx="4.8" cy="10.4" rx="2.1" ry="2.6" fill="currentColor"/><ellipse cx="9" cy="5.6" rx="2.1" ry="2.7" fill="currentColor"/><ellipse cx="15" cy="5.6" rx="2.1" ry="2.7" fill="currentColor"/><ellipse cx="19.2" cy="10.4" rx="2.1" ry="2.6" fill="currentColor"/>',
+  antlers: '<g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 21.5c0-4-1-6.2-3.5-8.6S3 7.6 3.6 2.6"/><path d="M6.5 12.9 2.6 11.6M4.4 8.6 7.6 5.2"/><path d="M14 21.5c0-4 1-6.2 3.5-8.6s3.5-5.3 2.9-10.3"/><path d="M17.5 12.9l3.9-1.3M19.6 8.6l-3.2-3.4"/></g>',
+  owl: '<path fill="currentColor" d="M4.8 4.4 7.6 6.6C8.9 5.9 10.4 5.5 12 5.5s3.1.4 4.4 1.1l2.8-2.2v8c0 5.1-3.1 9.1-7.2 9.1s-7.2-4-7.2-9.1z"/><circle cx="9" cy="11" r="2.7" fill="hsl(0 0% 0% / .3)"/><circle cx="15" cy="11" r="2.7" fill="hsl(0 0% 0% / .3)"/><circle cx="9" cy="11" r="1.1" fill="hsl(0 0% 0% / .65)"/><circle cx="15" cy="11" r="1.1" fill="hsl(0 0% 0% / .65)"/><path fill="hsl(0 0% 0% / .45)" d="M12 12.6l1.2 1.6-1.2 1.6-1.2-1.6z"/>',
+  shield: '<path fill="currentColor" d="M12 2 20 5v6.5c0 5-3.4 8.6-8 10.5-4.6-1.9-8-5.5-8-10.5V5z"/><path fill="none" stroke="hsl(0 0% 0% / .38)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="M12 7v10M8.4 9.4 12 12l3.6-2.6"/>',
   play: '<path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/>',
   refresh: '<path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path fill="currentColor" d="M20.5 3.5v6h-6z"/>'
 };
 // names used by the web arcade's icon picker map onto the closest drawing here
-const ALIAS = { local_fire_department: 'flame', fire: 'flame', psychiatry: 'sprout', eco: 'sprout', spa: 'sprout', forest: 'sprout', swords: 'sword', shield: 'castle', auto_awesome: 'star', sports_esports: 'gamepad', joystick: 'gamepad' };
+const ALIAS = { local_fire_department: 'flame', fire: 'flame', psychiatry: 'sprout', eco: 'sprout', spa: 'sprout', forest: 'sprout', swords: 'sword', auto_awesome: 'star', sports_esports: 'gamepad', joystick: 'gamepad' };
 const svg = (k, cls) => `<svg class="i ${cls || ''}" viewBox="0 0 24 24" aria-hidden="true">${P[k]}</svg>`;
 function monogram(name) { const w = String(name).trim().split(/\s+/).filter(x => !/^(of|the|a|an)$/i.test(x)); return ((w[0] || '?')[0] + (w[1] ? w[1][0] : '')).toUpperCase(); }
 function iconHtml(g) {
@@ -209,6 +316,193 @@ document.addEventListener('click', e => {
 });
 $('#refresh').innerHTML = svg('refresh');
 $('#refresh').addEventListener('click', refresh);
+
+/* =====================================================================
+   ThunderfunSplash.play({ onDone, calm })
+   Drop this script and the CSS block above into any game, then call
+   ThunderfunSplash.play({ onDone: startGame }) when the page loads.
+   Everything is drawn in code: no images, no sound files, nothing loaded
+   from the internet.
+   ===================================================================== */
+const ThunderfunSplash = (() => {
+  const BOLT = '<svg class="tf-bolt" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffd23f" d="M13.2 1.5 4 13.5h6.3L8.6 22.5 20 9.5h-6.6l2-8z"/></svg>';
+
+  /* ---------- sound (Web Audio: every noise is synthesised) ---------- */
+  let ac = null, master = null, noise = null;
+  function audio() {
+    if (ac) return ac;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try {
+      ac = new AC();
+      // a compressor stops the boom from clipping and crackling on phone speakers
+      const comp = ac.createDynamicsCompressor();
+      master = ac.createGain(); master.gain.value = 0.8;
+      master.connect(comp); comp.connect(ac.destination);
+      noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
+      const d = noise.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    } catch (e) { ac = null; }
+    return ac;
+  }
+  // only make noise if the browser has let audio start (phones need a tap first)
+  const live = () => ac && ac.state === 'running';
+
+  function env(g, t, peak, attack, decay) {
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(peak, t + attack);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + attack + decay);
+  }
+  function noiseHit(t, type, f1, f2, peak, attack, decay) {
+    const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+    s.buffer = noise; f.type = type;
+    f.frequency.setValueAtTime(f1, t); f.frequency.exponentialRampToValueAtTime(f2, t + attack + decay);
+    env(g, t, peak, attack, decay);
+    s.connect(f); f.connect(g); g.connect(master);
+    s.start(t); s.stop(t + attack + decay + 0.05);
+  }
+  function tone(t, type, f1, f2, peak, attack, decay) {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2, t + attack + decay);
+    env(g, t, peak, attack, decay);
+    o.connect(g); g.connect(master);
+    o.start(t); o.stop(t + attack + decay + 0.05);
+  }
+  const sfx = {
+    whoosh() { if (!live()) return; noiseHit(ac.currentTime, 'bandpass', 350, 2600, 0.22, 0.34, 0.1); },
+    boom() {
+      if (!live()) return; const t = ac.currentTime;
+      tone(t, 'sine', 160, 36, 1.0, 0.005, 0.75);        // deep thump
+      tone(t, 'triangle', 90, 45, 0.45, 0.005, 0.4);     // body
+      noiseHit(t, 'lowpass', 2400, 160, 0.7, 0.003, 0.3); // crack
+    },
+    flourish() {
+      if (!live()) return; const t = ac.currentTime;
+      [1046.5, 1318.5, 1568, 2093, 2637].forEach((f, i) => {
+        tone(t + i * 0.055, 'sine', f, f, 0.12, 0.004, 0.7);
+        tone(t + i * 0.055, 'sine', f * 2.01, f * 2.01, 0.03, 0.004, 0.35); // little sparkle on top
+      });
+    },
+    pop() {
+      if (!live()) return; const t = ac.currentTime;
+      tone(t, 'sine', 520, 980, 0.14, 0.005, 0.12);
+      tone(t + 0.09, 'sine', 1568, 1568, 0.07, 0.004, 0.5);
+      tone(t + 0.15, 'sine', 2349, 2349, 0.06, 0.004, 0.6);
+    },
+    soft() { if (!live()) return; const t = ac.currentTime; [784, 1175, 1568].forEach((f, i) => tone(t + i * 0.09, 'sine', f, f, 0.08, 0.02, 0.8)); }
+  };
+
+  /* ---------- sparkles (canvas) ---------- */
+  // white, gold and pale lilac only: easy to see for everyone, colourblind folks included
+  const COLS = ['#ffffff', '#ffd23f', '#dcc8ff', '#fff3c4'];
+  function sparkler(canvas) {
+    const cx = canvas.getContext('2d'), parts = [];
+    let raf = 0, last = 0, dpr = 1;
+    function size() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = canvas.clientWidth * dpr; canvas.height = canvas.clientHeight * dpr;
+    }
+    size();
+    function star(x, y, r, rot) {   // four-point twinkle shape
+      cx.save(); cx.translate(x, y); cx.rotate(rot); cx.beginPath();
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, rr = i % 2 ? r * 0.28 : r; cx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); }
+      cx.closePath(); cx.fill(); cx.restore();
+    }
+    function frame(now) {
+      const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
+      cx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = parts.length - 1; i >= 0; i--) {
+        const p = parts[i];
+        p.life -= dt; if (p.life <= 0) { parts.splice(i, 1); continue; }
+        p.vx *= 1 - 2.2 * dt; p.vy = p.vy * (1 - 2.2 * dt) + p.g * dt;
+        p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.spin * dt;
+        const k = p.life / p.max;
+        cx.globalAlpha = Math.min(1, k * 1.6); cx.fillStyle = p.c;
+        star(p.x * dpr, p.y * dpr, p.r * dpr * (0.4 + 0.6 * k), p.rot);
+      }
+      cx.globalAlpha = 1;
+      raf = parts.length ? requestAnimationFrame(frame) : 0;
+      if (!raf) last = 0;
+    }
+    return {
+      burst(x, y, n, speed, spread) {
+        for (let i = 0; i < n; i++) {
+          const a = Math.random() * Math.PI * 2, v = speed * (0.35 + Math.random() * 0.75), life = 0.6 + Math.random() * 0.7;
+          parts.push({ x: x + Math.cos(a) * spread, y: y + Math.sin(a) * spread * 0.6, vx: Math.cos(a) * v, vy: Math.sin(a) * v * 0.75 - 40,
+            g: 260, r: 4 + Math.random() * 7, rot: Math.random() * 3, spin: (Math.random() - 0.5) * 8, c: COLS[i % COLS.length], life, max: life });
+        }
+        if (!raf) raf = requestAnimationFrame(frame);
+      },
+      twinkle(x, y, w, h, n) {
+        for (let i = 0; i < n; i++) {
+          const life = 0.5 + Math.random() * 0.6;
+          parts.push({ x: x + Math.random() * w, y: y + Math.random() * h, vx: 0, vy: -10, g: 0, r: 5 + Math.random() * 5,
+            rot: 0, spin: 2, c: COLS[i % COLS.length], life, max: life });
+        }
+        if (!raf) raf = requestAnimationFrame(frame);
+      },
+      stop() { cancelAnimationFrame(raf); raf = 0; parts.length = 0; }
+    };
+  }
+
+  /* ---------- the splash itself ---------- */
+  function play(opts) {
+    opts = opts || {};
+    const calm = opts.calm != null ? !!opts.calm : matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const ctx = audio();
+    if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+
+    const el = document.createElement('div');
+    el.className = 'tf-splash' + (calm ? ' calm' : '');
+    el.setAttribute('role', 'img'); el.setAttribute('aria-label', 'Thunderfun Arcade');
+    const words = [['Thunderfun ', ''], ['Arcade', 'tf-b']];
+    let n = 0, letters = '';
+    for (const [w, cls] of words) for (const ch of w) {
+      letters += `<span class="${cls}" style="animation-delay:${(calm ? 0.55 : 1.0) + n++ * 0.03}s">${ch === ' ' ? ' ' : ch}</span>`;
+    }
+    el.innerHTML = `<canvas></canvas><div class="tf-stage"><div class="tf-ring"></div><div class="tf-tile">${BOLT}<div class="tf-shine"></div></div><div class="tf-word">${letters}</div></div>`;
+    document.body.appendChild(el);
+    const sp = sparkler(el.querySelector('canvas'));
+    const tile = el.querySelector('.tf-tile'), word = el.querySelector('.tf-word');
+    const timers = [], at = (ms, fn) => timers.push(setTimeout(fn, ms));
+    const centre = (node) => { const r = node.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, r }; };
+
+    // two frames so the starting position is drawn before the animation kicks in
+    requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('go')));
+
+    if (calm) {
+      at(150, sfx.soft);
+      at(700, () => { const c = centre(word); sp.twinkle(c.r.left, c.r.top - 6, c.r.width, c.r.height + 12, 6); });
+    } else {
+      at(80, sfx.whoosh);
+      at(470, () => {                                  // the slam
+        sfx.boom();
+        el.classList.add('shake', 'hit');
+        const c = centre(tile);
+        sp.burst(c.x, c.r.bottom - 10, 34, 520, 50);
+      });
+      at(560, sfx.flourish);
+      at(1020, () => { sfx.pop(); const c = centre(word); sp.twinkle(c.r.left, c.r.top - 8, c.r.width, c.r.height + 16, 10); });
+    }
+
+    let done = false;
+    function finish() {
+      if (done) return; done = true;
+      timers.forEach(clearTimeout);
+      el.classList.add('out');
+      setTimeout(() => { sp.stop(); el.remove(); if (opts.onDone) opts.onDone(); }, 460);
+    }
+    at(calm ? 2300 : 2700, finish);
+    el.addEventListener('pointerdown', finish);       // tap to skip
+    return { skip: finish };
+  }
+
+  return { play };
+})();
+
+// intro plays on a fresh open (not when coming back from a game); the tiles pop in again once it's gone
+ThunderfunSplash.play({ onDone: () => render() });
 
 // show the saved list straight away, then check for new games
 const cached = A.cachedList(); if (cached) window.onList(cached, false); else render();

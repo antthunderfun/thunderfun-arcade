@@ -15,8 +15,8 @@ android {
         minSdk 26
         targetSdk 34
         // Bump both of these (and "appVersion" in games.json) when the app itself changes.
-        versionCode 2
-        versionName '1.1'
+        versionCode 3
+        versionName '1.2'
     }
 
     signingConfigs {

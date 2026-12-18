@@ -1,12 +1,12 @@
 {
-  "appVersion": 2,
+  "appVersion": 3,
   "games": [
     {
       "id": "arrows-of-caelvanor",
       "name": "Arrows of Caelvanor",
       "url": "https://claude.ai/code/artifact/ebadbfe9-6442-44d9-8341-268d17acd520",
       "blurb": "Hold the watchtower against the Ashen Horde and raise it into the White City.",
-      "icon": "target",
+      "icon": "bow",
       "hue": 28
     },
     {
@@ -14,7 +14,7 @@
       "name": "Undergrowth",
       "url": "https://claude.ai/code/artifact/cc4a0172-b4a5-449f-9ed7-00c9612dff79",
       "blurb": "Tap the mushrooms, release the spores and grow the forest floor.",
-      "icon": "sprout",
+      "icon": "mushroom",
       "hue": 145
     },
     {
@@ -22,7 +22,7 @@
       "name": "Survivors of Caelvanor",
       "url": "https://claude.ai/artifact/7zy8nPS4EcRZ2xoWihdPHu",
       "blurb": "Hold the beacon road until dawn on the Night of Ash. Evolve your weapons, light the beacons, and run with Garrow the werewolf.",
-      "icon": "bolt",
+      "icon": "sunrise",
       "hue": 38
     },
     {
@@ -30,7 +30,7 @@
       "name": "Beacons of Caelvanor",
       "url": "https://claude.ai/artifact/9mU6fN1EbzcEzFrT3Cu3Vs",
       "blurb": "Ride east with Captain Ithren, raise towers and light the nine beacons. The prequel to Arrows of Caelvanor.",
-      "icon": "castle",
+      "icon": "beacon",
       "hue": 48
     },
     {
@@ -38,7 +38,7 @@
       "name": "Thunder Keep",
       "url": "https://claude.ai/artifact/X3EZGjYRz6mNpBa1mDzREC",
       "blurb": "Hold the dirt road against the Red Host with archers, longbows, swordsmen and monks.",
-      "icon": "sword",
+      "icon": "helm",
       "hue": 215
     },
     {
@@ -46,7 +46,7 @@
       "name": "Runes of Caelvanor",
       "url": "https://claude.ai/artifact/BC2BSD4f7JNHy1mVdamsFn",
       "blurb": "Match runes as Wren the Hearthfolk wizard and follow the beacon road east to break the Cinder Heart.",
-      "icon": "star",
+      "icon": "rune",
       "hue": 285
     },
     {
@@ -54,7 +54,7 @@
       "name": "Runes of Caelvanor II",
       "url": "https://claude.ai/artifact/P8tpC8x3zpnzRCU4yztuMV",
       "blurb": "Follow the last embers north with the Grey Pilgrim. Crack frost, snuff hollow embers, gather moonpetals and defuse cinder bombs on the road to the Wildwood.",
-      "icon": "star",
+      "icon": "snowflake",
       "hue": 210
     },
     {
@@ -62,7 +62,7 @@
       "name": "Seeds of Caelvanor",
       "url": "https://claude.ai/artifact/XvDDb38R6NUhFk8twyJMJ5",
       "blurb": "Mind the Bramblefold garden as Sam Tumbleroot, grow and sell crops, and pack crates for Wren on the road east.",
-      "icon": "sprout",
+      "icon": "wheat",
       "hue": 75
     },
     {
@@ -70,7 +70,7 @@
       "name": "Cauldron of Caelvanor",
       "url": "https://claude.ai/artifact/DFhN1HoUijixY4jTFtQvzp",
       "blurb": "Apprenticed to the Grey Pilgrim, Wren drops and merges ingredients in an old iron cauldron to brew remedies along the beacon road.",
-      "icon": "flame",
+      "icon": "cauldron",
       "hue": 265
     },
     {
@@ -78,7 +78,7 @@
       "name": "Hearths of Caelvanor",
       "url": "https://claude.ai/artifact/QDDPU3RaYnnN9VHnb13YFo",
       "blurb": "Found Greenhold where the black glass turned green. Build farms, forges and walls, raise your Town Hall and fend off Ashen raiders.",
-      "icon": "castle",
+      "icon": "house",
       "hue": 195
     },
     {
@@ -86,7 +86,7 @@
       "name": "The Too-Big Sword",
       "url": "https://claude.ai/artifact/LhvSMAoKEgDnrSEFGqGWfE",
       "blurb": "Walk east with Pip and his far-too-big sword. Pick skills, beat bosses, and help bring Ithren home.",
-      "icon": "star",
+      "icon": "sword",
       "hue": 285
     },
     {
@@ -94,7 +94,7 @@
       "name": "Whispers of Caelvanor",
       "url": "https://claude.ai/artifact/Nccbn8Btu5ofY3dM9u5z1j",
       "blurb": "A hundred years on, a stubborn young man keeps an old witch's fire burning, earns her magic, and uncovers who she really is.",
-      "icon": "flame",
+      "icon": "witchhat",
       "hue": 230
     },
     {
@@ -102,7 +102,7 @@
       "name": "Moonbound",
       "url": "https://claude.ai/artifact/FFfytKFSbr3UNdFZM6Dauj",
       "blurb": "A Caelvanor romance. A bookish young wizard, a grumpy old werewolf, one hut and one bed. Choices, puzzles and more than one ending.",
-      "icon": "star",
+      "icon": "moon",
       "hue": 330
     },
     {
@@ -110,7 +110,7 @@
       "name": "Hatchlings of Caelvanor",
       "url": "https://claude.ai/artifact/RNZbyJgikN7MnHLsUehRWt",
       "blurb": "Build a floating dragon isle, merge eggs into rarer ones, and send your hatchlings out to gather. Play realm minigames for more eggs.",
-      "icon": "flame",
+      "icon": "egg",
       "hue": 330
     },
     {
@@ -118,7 +118,7 @@
       "name": "Varkhul's Evil Empire Inc.",
       "url": "https://claude.ai/artifact/L1YdStAUciCb9kHBUxDKus",
       "blurb": "Play the villain for once. Dig Varkhul's mines with goblins, orcs and imps, haul ore with trolls, and hire managers with clipboards.",
-      "icon": "flame",
+      "icon": "pickaxe",
       "hue": 350
     },
     {
@@ -126,7 +126,7 @@
       "name": "Lanterns of Caelvanor",
       "url": "https://claude.ai/artifact/XQfg4b7mMmxrJrYcxYQBHT",
       "blurb": "Ride Bramble the mossy stag as Wren, build stump homes for the mossfolk, and keep the hearth lit through twelve nights of the Gloam.",
-      "icon": "flame",
+      "icon": "lantern",
       "hue": 225
     },
     {
@@ -134,7 +134,7 @@
       "name": "Last Light",
       "url": "https://claude.ai/artifact/NbYHCEnC9oAQmre4yNJLzL",
       "blurb": "You are the ship's mind, waking up with no memory. Restore power, thaw the colonists and find out why there are 401 heat signatures on a ship built for 400.",
-      "icon": "bolt",
+      "icon": "rocket",
       "hue": 200
     },
     {
@@ -142,7 +142,7 @@
       "name": "Dens of Caelvanor",
       "url": "https://claude.ai/artifact/KoDj7SXtUASjApNtvxdBeY",
       "blurb": "Alone by a fire in the snow, you gather a found family of outcast werewolves, build a home together, and stand against the Greyfang under the full moon.",
-      "icon": "flame",
+      "icon": "paw",
       "hue": 35
     },
     {
@@ -150,7 +150,7 @@
       "name": "The Long Hunt",
       "url": "https://claude.ai/artifact/UtJZg94JQ2gFZUsx68FAek",
       "blurb": "Dens of Caelvanor II. Lead hunting parties out from the camp along branching trails, fight in quick tap-to-cast battles, and bring food home before the Deepwinter.",
-      "icon": "sword",
+      "icon": "antlers",
       "hue": 215
     },
     {
@@ -158,7 +158,7 @@
       "name": "Tower of Stars",
       "url": "https://claude.ai/artifact/Ev4J6RgzE7qTtoStKBgvAm",
       "blurb": "Long ago, the Grey Pilgrim raises his tower with mana, wisps and a very judgemental owl named Aristotle. Something in the sky is listening.",
-      "icon": "star",
+      "icon": "owl",
       "hue": 250
     },
     {
@@ -166,7 +166,7 @@
       "name": "Wards of Caelvanor",
       "url": "https://claude.ai/artifact/LC1t7r7Y7qoB8p8ZzeJn51",
       "blurb": "The old barrow has woken. Raise Wren's wards along the road in 3D and keep skeletons, ghosts and vampire lords from the hearth.",
-      "icon": "castle",
+      "icon": "shield",
       "hue": 265
     }
   ]
