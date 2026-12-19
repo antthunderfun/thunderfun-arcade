@@ -168,6 +168,14 @@
       "blurb": "The old barrow has woken. Raise Wren's wards along the road in 3D and keep skeletons, ghosts and vampire lords from the hearth.",
       "icon": "shield",
       "hue": 265
+    },
+    {
+      "id": "last-grove",
+      "name": "The Last Grove",
+      "url": "https://claude.ai/artifact/5cBmc3Dg5S6pXbfiLniFGe",
+      "blurb": "Wake the dying Heart Tree with starlight, plant a glowing elven grove, then bring the elves home and lead them on quests to break the blight, with a little help from Vaela's Moonfire.",
+      "icon": "sprout",
+      "hue": 172
     }
   ]
 }
